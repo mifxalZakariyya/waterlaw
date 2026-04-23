@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professional — Mifzal Zakariyya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── DESIGN TOKENS ─────────────────────────────────────── */
+    :root {
+      --beige:      #f5f0e8;
+      --beige-mid:  #ede6d6;
+      --white:      #ffffff;
+      --blue:       #a8cfe0;
+      --blue-dark:  #7ab3cc;
+      --blue-deep:  #4a8ba8;
+      --ink:        #2c2a26;
+      --ink-soft:   #6b6760;
+      --ink-muted:  #9c9890;
+      --serif:      'Cormorant Garamond', Georgia, serif;
+      --sans:       'DM Sans', sans-serif;
+      --radius:     4px;
+      --nav-h:      68px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--beige);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ───────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: rgba(245, 240, 232, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--beige-mid);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      z-index: 100;
+    }
+    .nav-brand {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--blue-dark);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: var(--ink); }
+    .nav-links a.active::after { width: 100%; }
+
+    /* ── PAGE WRAPPER ──────────────────────────────────────── */
+    .page-wrapper {
+      padding-top: var(--nav-h);
+    }
+
+    /* ── HERO CV HEADER ────────────────────────────────────── */
+    .cv-header {
+      background: var(--beige-mid);
+      padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem);
+    }
+    .cv-header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    /* Photo block */
+    .cv-photo-wrap {
+      flex-shrink: 0;
+      position: relative;
+    }
+    .cv-photo {
+      width: 180px;
+      height: 220px;
+      border-radius: 8px;
+      border: 3px solid var(--blue-dark);
+      object-fit: cover;
+      display: block;
+      box-shadow: 6px 8px 24px rgba(74,139,168,0.2), 0 2px 6px rgba(44,42,38,0.08);
+    }
+    /* Fallback placeholder */
+    .cv-photo-placeholder {
+      width: 180px;
+      height: 220px;
+      border-radius: 8px;
+      border: 3px solid var(--beige-mid);
+      background: #d4d0ca;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      color: #888;
+      letter-spacing: 0.05em;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    /* CV text */
+    .cv-header-text {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-top: 0.5rem;
+    }
+    .cv-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--blue-deep);
+      font-weight: 500;
+    }
+    .cv-name {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .cv-role {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--ink-soft);
+    }
+    .cv-objective {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      max-width: 50ch;
+      line-height: 1.8;
+      font-weight: 300;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--beige-mid);
+      margin-top: 0.25rem;
+    }
+
+    /* ── MAIN CV CONTENT ───────────────────────────────────── */
+    .cv-body {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 5vw, 2rem);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem 3.5rem;
+    }
+    .cv-section { display: flex; flex-direction: column; gap: 1.5rem; }
+    .cv-section-full { grid-column: 1 / -1; }
+
+    /* ── SECTION LABEL ─────────────────────────────────────── */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.25rem;
+    }
+    .section-label-text {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blue-deep);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .section-label-line {
+      flex: 1;
+      height: 1px;
+      background: var(--beige-mid);
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    /* ── EXPERIENCE ITEM ───────────────────────────────────── */
+    .exp-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding-left: 1.1rem;
+      border-left: 2px solid var(--blue);
+      padding-bottom: 0.5rem;
+    }
+    .exp-title {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .exp-org {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--blue-deep);
+    }
+    .exp-period {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+    .exp-desc {
+      font-size: 0.87rem;
+      color: var(--ink-soft);
+      line-height: 1.65;
+      margin-top: 0.25rem;
+    }
+
+    /* ── SKILLS ────────────────────────────────────────────── */
+    .skills-group { display: flex; flex-direction: column; gap: 1rem; }
+    .skill-row { display: flex; flex-direction: column; gap: 0.4rem; }
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .skill-name { font-size: 0.88rem; font-weight: 500; color: var(--ink); }
+    .skill-level { font-size: 0.75rem; color: var(--ink-muted); }
+    .skill-bar {
+      width: 100%;
+      height: 4px;
+      background: var(--beige-mid);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue-dark), var(--blue-deep));
+      border-radius: 2px;
+      transition: width 1s ease;
+    }
+    /* Pill tags for extra skills */
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem; }
+    .tag {
+      font-size: 0.77rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      border: 1px solid var(--beige-mid);
+      background: var(--white);
+      color: var(--ink-soft);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── EDUCATION ─────────────────────────────────────────── */
+    .edu-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--white);
+      border: 1px solid var(--beige-mid);
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    .edu-item::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--blue), transparent);
+    }
+    .edu-degree {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .edu-institution {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--blue-deep);
+    }
+    .edu-period {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .edu-note {
+      font-size: 0.83rem;
+      color: var(--ink-soft);
+      margin-top: 0.2rem;
+    }
+
+    /* ── CAREER OBJECTIVE ──────────────────────────────────── */
+    .objective-box {
+      background: var(--white);
+      border: 1px solid var(--beige-mid);
+      border-radius: 8px;
+      padding: 2rem 2.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+    .objective-quote {
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      line-height: 1;
+      color: var(--blue);
+      flex-shrink: 0;
+      margin-top: -0.25rem;
+    }
+    .objective-text {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--ink-soft);
+      line-height: 1.75;
+    }
+
+    /* ── FOOTER ────────────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      color: var(--ink-muted);
+      padding: 2rem clamp(1.5rem, 5vw, 4rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-brand { font-family: var(--serif); font-size: 1rem; color: rgba(255,255,255,0.5); }
+    .footer-note { font-size: 0.78rem; color: rgba(255,255,255,0.3); letter-spacing: 0.06em; }
+
+    /* ── ANIMATIONS ────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .cv-header-inner { animation: fadeUp 0.6s ease 0.1s both; }
+
+    /* ── MOBILE ────────────────────────────────────────────── */
+    @media (max-width: 720px) {
+      .cv-body { grid-template-columns: 1fr; }
+      .cv-section-full { grid-column: 1; }
+      .cv-header-inner { flex-direction: column; align-items: center; text-align: center; }
+      .cv-objective { max-width: none; text-align: left; }
+    }
+    @media (max-width: 480px) {
+      .nav-brand { font-size: 1rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.72rem; }
+      .cv-photo, .cv-photo-placeholder { width: 150px; height: 185px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-brand" href="index.html">MZ</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="professional.html" class="active">Professional</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <!-- CV HEADER -->
+    <header class="cv-header">
+      <div class="cv-header-inner">
+        <!-- Photo with fallback -->
+        <div class="cv-photo-wrap">
+          <img
+            class="cv-photo"
+            src="profile.jpg"
+            alt="Mifzal Zakariyya"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="cv-photo-placeholder" style="display:none;">Photo</div>
+        </div>
+        <!-- Header Text -->
+        <div class="cv-header-text">
+          <span class="cv-eyebrow">Curriculum Vitae</span>
+          <h1 class="cv-name">Mifzal<br />Zakariyya</h1>
+          <p class="cv-role">Marketing Student · Graphic Designer</p>
+          <p class="cv-objective">
+            Aspiring Digital Marketing Manager with a foundation in graphic design and social media, eager to apply creative strategy and analytical thinking to grow impactful brands.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- CV BODY -->
+    <main class="cv-body">
+
+      <!-- PROFESSIONAL BACKGROUND -->
+      <section class="cv-section cv-section-full">
+        <div>
+          <div class="section-label">
+            <span class="section-label-text">Experience</span>
+            <span class="section-label-line"></span>
+          </div>
+          <h2 class="section-title">Professional Background</h2>
+        </div>
+        <div class="exp-item">
+          <span class="exp-title">Graphic Designer</span>
+          <span class="exp-org">Freelance / Self-employed</span>
+          <span class="exp-period">2021 – Present</span>
+          <p class="exp-desc">
+            Delivering brand identity, marketing collateral, and social media visuals for local clients. Responsible for the full design process from concept ideation through to final delivery, maintaining consistent brand voice across digital and print channels.
+          </p>
+        </div>
+        <div class="exp-item">
+          <span class="exp-title">Social Media Content Creator</span>
+          <span class="exp-org">Personal &amp; Client Projects</span>
+          <span class="exp-period">2022 – Present</span>
+          <p class="exp-desc">
+            Conceptualising and producing content strategies, copy, and visual assets for social media platforms. Monitoring engagement analytics and iterating on campaigns to improve reach and audience interaction.
+          </p>
+        </div>
+      </section>
+
+      <!-- KEY SKILLS -->
+      <section class="cv-section">
+        <div>
+          <div class="section-label">
+            <span class="section-label-text">Skills</span>
+            <span class="section-label-line"></span>
+          </div>
+          <h2 class="section-title">Key Skills</h2>
+        </div>
+        <div class="skills-group">
+          <div class="skill-row">
+            <div class="skill-top">
+              <span class="skill-name">Graphic Design</span>
+              <span class="skill-level">Advanced</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-top">
+              <span class="skill-name">Social Media Marketing</span>
+              <span class="skill-level">Proficient</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-top">
+              <span class="skill-name">Brand Strategy</span>
+              <span class="skill-level">Intermediate</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-top">
+              <span class="skill-name">Content Writing</span>
+              <span class="skill-level">Proficient</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-top">
+              <span class="skill-name">Photography &amp; Editing</span>
+              <span class="skill-level">Proficient</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue-deep);margin-bottom:0.6rem;font-weight:500;">Tools &amp; Platforms</p>
+          <div class="tag-cloud">
+            <span class="tag">Adobe Photoshop</span>
+            <span class="tag">Illustrator</span>
+            <span class="tag">Canva</span>
+            <span class="tag">Instagram</span>
+            <span class="tag">Meta Ads</span>
+            <span class="tag">Google Analytics</span>
+            <span class="tag">Figma</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section class="cv-section">
+        <div>
+          <div class="section-label">
+            <span class="section-label-text">Education</span>
+            <span class="section-label-line"></span>
+          </div>
+          <h2 class="section-title">Education</h2>
+        </div>
+        <div class="edu-item">
+          <span class="edu-degree">Bachelor of Business (Marketing)</span>
+          <span class="edu-institution">Maldives National University</span>
+          <span class="edu-period">2022 – Present</span>
+          <p class="edu-note">Studying marketing strategy, consumer behaviour, digital media, and brand management.</p>
+        </div>
+        <div class="edu-item">
+          <span class="edu-degree">Secondary Education Certificate</span>
+          <span class="edu-institution">Malé, Maldives</span>
+          <span class="edu-period">Completed with Distinction</span>
+          <p class="edu-note">Graduated with distinction, demonstrating academic excellence and commitment to learning.</p>
+        </div>
+      </section>
+
+      <!-- CAREER OBJECTIVE -->
+      <section class="cv-section cv-section-full">
+        <div>
+          <div class="section-label">
+            <span class="section-label-text">Objective</span>
+            <span class="section-label-line"></span>
+          </div>
+          <h2 class="section-title">Career Objective</h2>
+        </div>
+        <div class="objective-box">
+          <span class="objective-quote">"</span>
+          <p class="objective-text">
+            My goal is to grow into a Digital Marketing Manager who leads with both creativity and data. I want to build campaigns that don't just perform — but resonate. With a background in graphic design, a growing knowledge of marketing strategy, and a deep passion for storytelling, I'm committed to bringing authentic value to every brand I work with.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <span class="footer-brand">Mifzal Zakariyya</span>
+      <span class="footer-note">Malé, Maldives — Marketing Student at MNU</span>
+    </footer>
+  </div>
+
+</body>
+</html>
